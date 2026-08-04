@@ -84,9 +84,11 @@ def create_app():
     return app
 
 
+# Create application instance at module level for WSGI servers (Gunicorn)
+app = create_app()
+
 if __name__ == '__main__':
-    app = create_app()
-    port = int(os.environ.get('FLASK_PORT', 5000))
-    debug = os.environ.get('FLASK_DEBUG', 'true').lower() == 'true'
+    port = int(os.environ.get('PORT', os.environ.get('FLASK_PORT', 5000)))
+    debug = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
     print(f'\nStarting GharValue API on port {port}...')
     app.run(host='0.0.0.0', port=port, debug=debug)
