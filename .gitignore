@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+backend/venv/
+backend/env/
+
+# Environment variables
+.env
+*.env
+
+# SQLite Database
+*.db
+backend/predictions.db
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Build outputs
+dist/
+build/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
